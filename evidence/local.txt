@@ -1,0 +1,7 @@
+Локальная проверка. SQS и S3 эмулирует Moto. Вызов Cloud Functions заменён вызовом обработчика Python.
+{"time": "2026-12-10T21:16:37.594750+00:00", "event": "started", "task_id": "5727d22cc6ef41639176d149cd12257b", "worker_id": "first", "attempt": "1", "delay_seconds": 1, "visibility_timeout": 61}
+{"time": "2026-12-10T21:17:39.204510+00:00", "event": "started", "task_id": "5727d22cc6ef41639176d149cd12257b", "worker_id": "second", "attempt": "2", "delay_seconds": 1, "visibility_timeout": 61}
+{"time": "2026-12-10T21:17:40.223782+00:00", "event": "completed", "task_id": "5727d22cc6ef41639176d149cd12257b", "worker_id": "second"}
+{"task_id": "5727d22cc6ef41639176d149cd12257b", "text": "облако", "result": "ОБЛАКО", "worker_id": "second", "started_at": "2026-12-10T21:17:39.204478+00:00", "finished_at": "2026-12-10T21:17:40.204788+00:00"}
+{"time": "2026-12-10T21:17:40.266584+00:00", "event": "already_done", "task_id": "5727d22cc6ef41639176d149cd12257b", "worker_id": "second"}
+PASS: HTTP → function handler → SQS → worker → S3; SIGKILL retry; duplicate preserved first result
