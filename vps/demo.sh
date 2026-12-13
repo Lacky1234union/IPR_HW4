@@ -106,11 +106,9 @@ if [[ ${HW4_PUBLIC:-0} == 1 ]]; then
     tunnels+=("$!")
     for ((attempt = 0; attempt < 30; attempt++)); do
         public_url=$(grep -Eo 'https://[a-z0-9-]+[.]trycloudflare[.]com' "$cloudflare_log" | head -1 || true)
-        if [[ -n $public_url ]] && curl --noproxy '*' -fsS --max-time 4 "$public_url/health" >/dev/null 2>&1; then
-            public_host=${public_url#https://}
-            public_ip=$(getent ahostsv4 "$public_host" | awk 'NR == 1 {print $1}' || true)
-            if [[ -z $public_ip ]]; then sleep 1; continue; fi
-            resolve=(--resolve "$public_host:443:$public_ip")
+        if [[ -n $public_url ]] && curl --noproxy '*' -fsS --max-time 4 \
+            --doh-url https://1.1.1.1/dns-query "$public_url/health" >/dev/null 2>&1; then
+            resolve=(--doh-url https://1.1.1.1/dns-query)
             url=$public_url
             access="HAProxy через публичный HTTPS-туннель"
             echo "Адрес демонстрации $url"
