@@ -1,0 +1,23 @@
+2026-12-13T20:32:28Z
+Слушающие сокеты backend
+vps-1 LISTEN 0      5      127.0.0.1:28481 0.0.0.0:*
+vps-2 LISTEN 0      5      127.0.0.1:28481 0.0.0.0:*
+Состояние HAProxy до сбоя
+vps-1 UP
+vps-2 UP
+Подключаю SSH-проброс к HAProxy.
+Адрес демонстрации https://lone-combining-firm-dpi.trycloudflare.com
+Запросы к HAProxy через публичный HTTPS-туннель
+      6 Hello from vps-1
+      6 Hello from vps-2
+Останавливаю backend vps-2
+vps-1 UP
+vps-2 DOWN
+     12 Hello from vps-1
+Возвращаю backend vps-2
+vps-1 UP
+vps-2 UP
+vps-2 → внешний адрес другого VPS на TCP/28481: curl exit=28
+vps-1 → внешний адрес другого VPS на TCP/28481: curl exit=28
+2026-12-13T20:33:20Z
+Проверка пройдена. Тестовые сервисы удаляются.
